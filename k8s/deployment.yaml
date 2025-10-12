@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: microservice-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: microservice-demo
+  template:
+    metadata:
+      labels:
+        app: microservice-demo
+    spec:
+      containers:
+      - name: microservice-demo
+        image: us-central1-docker.pkg.dev/microservices-474909/myrepo/microservice-demo:v3
+        ports:
+        - containerPort: 5000
+        readinessProbe:
+          httpGet:
+            path: /products
+            port: 5000
+          initialDelaySeconds: 5
+          periodSeconds: 10  
+        livenessProbe:
+          httpGet:
+            path: /products
+            port: 5000
+          initialDelaySeconds: 15
+          periodSeconds: 20
